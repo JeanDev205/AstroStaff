@@ -1,0 +1,379 @@
+#   ___   _____ _____ ___   ___    _____ _____  _   ___ ___
+#  /_\ \ / / __|_   _| _ \ / _ \  / ____|_   _|/_\ | __| __|
+# / _ \ V /\__ \ | | |   /| (_) | \__ \  | | / _ \| _|| _|
+#/_/ \_\_/ |___/ |_| |_|_\ \___/  |___/  |_|/_/ \_|_| |_|
+#
+# Sistema Premium de Gestión de Staff para AstroMiners Network
+# Desarrollado por rtxjean con ❤
+# Para soporte: Discord de AstroMiners
+
+# ====================================
+# MENSAJES DEL SISTEMA
+# ====================================
+messages:
+  # Usar MiniMessage en lugar de Legacy (&)
+  # MiniMessage: <red>Texto</red> <gradient:red:blue>Gradiente</gradient>
+  # Legacy: &cTexto &4-&9Gradiente (no soporta gradientes reales)
+  use_minimessage: false
+  
+  prefix: "&8◤&x&0&6&F&F&A&4&lA&x&0&5&F&F&9&D&lS&x&0&5&F&F&9&6&lT&x&0&4&F&F&8&F&lR&x&0&3&F&F&8&8&lO&x&0&3&F&F&8&0&lS&x&0&2&F&F&7&9&lT&x&0&1&F&F&7&2&lA&x&0&1&F&F&6&B&lF&x&0&0&F&F&6&4&lF&8◢ &7"
+  # Ejemplo MiniMessage: "<gray>[<gradient:gold:yellow><bold>AstroStaff</bold></gradient>]</gray> "
+  
+  no-permission: "&cNo tienes permisos para ejecutar este comando."
+  player-not-found: "&cJugador no encontrado."
+  staff-only: "&cEste comando es solo para staff."
+  reload-success: "&aConfiguración recargada correctamente."
+
+# ====================================
+# MENSAJES DE DISCORD (Embeds)
+# ====================================
+discord-messages:
+  # Conexión de staff
+  staff-connected:
+    title: "✅ Staff Conectado"
+    description: "**{username}** se conectó al servidor **{server}**"
+    color: "0x00ff00"
+  
+  # Desconexión de staff
+  staff-disconnected:
+    title: "❌ Staff Desconectado"
+    description: "**{username}** se desconectó del servidor"
+    color: "0xff0000"
+  
+  # Cambio de servidor
+  server-switch:
+    title: "🔄 Cambio de Servidor"
+    description: "**{username}** se cambió a **{server}**"
+    color: "0x3498db"
+  
+  # Actividad de staff
+  staff-activity:
+    title: "📊 Actividad de Staff"
+    # description se genera dinámicamente
+    color: "0x3498db"
+  
+  # Alerta de staff
+  staff-alert:
+    title: "🚨 ALERTA DE STAFF"
+    # description es el mensaje de alerta
+    footer: "Alertado por: {username}"
+    color: "0xff0000"
+  
+  # Reporte semanal
+  weekly-report:
+    title: "📈 Reporte Semanal de Staff"
+    description: "Top Staff de la semana por tiempo de actividad"
+    footer: "AstroMiners Network"
+    color: "0xffa500"
+  
+  # Footer general
+  footer: "AstroMiners Staff"
+
+# ====================================
+# INTEGRACIÓN CON DISCORD
+# ====================================
+discord:
+  # Activar integración con Discord
+  enabled: true
+  
+  # Reenviar mensajes de bots en los canales (true/false)
+  forward_bot_messages: false
+  
+  # Token de tu bot de Discord
+  # Obtén tu token en: https://discord.com/developers/applications
+  token: "TOKEN-DC"
+  
+  # ID de tu servidor de Discord
+  guild-id: "935496340711018536"
+  
+  # ====================================
+  # ACTIVIDAD DEL BOT
+  # ====================================
+  # Tipos disponibles: WATCHING, PLAYING, STREAMING
+  activity_type: "WATCHING"
+  
+  # Texto de la actividad
+  # Usa %players% para mostrar jugadores online
+  activity: "%players% jugadores online en AstroMiners"
+  
+  # ====================================
+  # CANALES DE DISCORD
+  # ====================================
+  
+  # Canal para logs del staff (conexiones, desconexiones, actividades)
+  staff-logs-channel: "1453618623318065263"
+  
+  # Canal para el StaffChat (¡SINCRONIZACIÓN BIDIRECCIONAL!)
+  # Los mensajes de Minecraft se envían aquí
+  # Los mensajes de este canal se envían a Minecraft
+  staffchat_channel_id: "1453489235859345673"
+  
+  # Canal para reportes semanales automáticos
+  reports-channel: "1453618554506186903"
+  
+  # ====================================
+  # CONFIGURACIÓN DE EMBEDS
+  # ====================================
+  embeds:
+    # Usar embeds en lugar de mensajes simples
+    use_embeds: false
+    
+    # Color del embed de StaffChat (formato: 0xRRGGBB)
+    # Verde: 0x00ff00, Azul: 0x0000ff, Rojo: 0xff0000
+    # Dorado: 0xFFD700, Cyan: 0x00FFFF
+    staffchat_color: "0x00ff00"
+    
+    # Pie de página de los embeds
+    footer: "AstroMiners Network - Powered by AstroStaff"
+  
+  # Título del embed de StaffChat
+  staffchat_embed_title: "💬 StaffChat"
+  
+  # ====================================
+  # MENCIONES (Discord)
+  # ====================================
+  mentions:
+    # Permitir menciones de roles desde Minecraft
+    allow_role_mentions: true
+    
+    # Permitir menciones de usuarios desde Minecraft
+    allow_user_mentions: true
+    
+    # Permitir menciones de usuarios de Minecraft en Discord
+    # Cuando alguien en Discord escribe @RtxJean, intentará mencionarlo si está conectado
+    allow_minecraft_mentions: true
+    
+    # Roles configurados (nombre_en_minecraft: ID_de_Discord)
+    roles:
+      admin: "1234567890123456789"
+      moderator: "1234567890123456790"
+      helper: "1234567890123456791"
+      everyone: "1234567890123456789"
+  
+  # ====================================
+  # AVATARES Y VISUALIZACIÓN
+  # ====================================
+  avatars:
+    # Mostrar cabezas de jugadores en embeds
+    show_player_heads: true
+    
+    # URL del servicio de avatares (usa {username} como variable)
+    avatar_service: "https://minotar.net/avatar/{username}/64"
+    
+    # Alternativas:
+    # - "https://crafatar.com/avatars/{uuid}?size=64"
+    # - "https://mc-heads.net/avatar/{username}/64"
+  
+  # ====================================
+  # MENCIONES (Discord)
+  # ====================================
+  mentions:
+    # Permitir menciones de roles desde Minecraft
+    # Formato en Minecraft: @nombre_rol
+    # Ejemplo: @Admin, @Moderator
+    allow_role_mentions: true
+    
+    # Permitir menciones de usuarios desde Minecraft
+    # Formato en Minecraft: @usuario
+    # Ejemplo: @rtxjean
+    allow_user_mentions: true
+    
+    # Roles configurados (nombre_en_minecraft: ID_de_Discord)
+    # Para obtener IDs: Click derecho en el rol > Copiar ID
+    roles:
+      admin: "1234567890123456789"
+      moderator: "1234567890123456790"
+      helper: "1234567890123456791"
+      everyone: "1234567890123456789"  # ID del servidor = @everyone
+
+# ====================================
+# BASE DE DATOS (MySQL)
+# ====================================
+database:
+  # Tipo de base de datos (mysql/mariadb)
+  type: "mysql"
+  
+  # Host de la base de datos
+  host: "localhost"
+  
+  # Puerto de la base de datos
+  port: "3306"
+  
+  # Nombre de la base de datos
+  database: "astrominers_staff"
+  
+  # Usuario de la base de datos
+  username: "JeanMC"
+  
+  # Contraseña de la base de datos
+  password: "12345"
+  
+  # Propiedades adicionales de conexión
+  properties: "?autoReconnect=true&useSSL=false&characterEncoding=utf8"
+
+# ====================================
+# STAFF CHAT
+# ====================================
+staff-chat:
+  # Formato del mensaje en Minecraft (cuando alguien envía desde MC)
+  # Variables: {player}, {message}, {server}, {rank}
+  minecraft_format: "&8◤&x&B&F&0&6&F&F&lS&x&B&B&0&5&F&F&lT&x&B&7&0&5&F&F&lA&x&B&3&0&4&F&F&lF&x&A&F&0&3&F&F&lF&x&A&B&0&2&F&F&lC&x&A&7&0&2&F&F&lH&x&A&3&0&1&F&F&lA&x&9&F&0&0&F&F&lT&8◢ &7{server} &f{player} &8» &f{message}"
+  
+  # Formato del mensaje en Minecraft cuando viene de Discord
+  # Variables: {username}, {message}, {role_color}
+  discord_to_minecraft_format: "&8[&9ᴅɪꜱᴄᴏʀᴅ&8] {role_color}{username} &8» &f{message}"
+  
+  # Formato en Discord (mensaje simple, SIN embed)
+  # Variables: {username}, {server}, {message}
+  # Este formato se usa cuando use_embeds: false
+  discord_simple_format: "**{server}**: **{username} »** {message}"
+  
+  # Prefijo para Discord (aparece después del nombre en embeds)
+  # Variables: {server}
+  discord_prefix: "@ {server}"
+  
+  # Permiso requerido para usar el staff chat
+  permission: "astrostaff.chat"
+
+# ====================================
+# SISTEMA DE SESIONES
+# ====================================
+sessions:
+  # Iniciar sesión automáticamente al conectarse
+  auto-start: true
+  
+  # Tiempo mínimo (en minutos) para que una sesión sea válida
+  min-time-minutes: 5
+  
+  # Tiempo de inactividad (en minutos) antes de marcar como AFK
+  afk-timeout-minutes: 15
+
+# ====================================
+# REPORTES SEMANALES
+# ====================================
+reports:
+  # Cantidad de staff a mostrar en el top semanal
+  top-weekly-display: 10
+  
+  # Tiempo mínimo (en horas) para aparecer en los reportes
+  minimum-time-hours: 1.0
+
+# ====================================
+# SISTEMA DE ALERTAS
+# ====================================
+alerts:
+  # Formato de las alertas
+  # Variable: {message}
+  format: "&8[&c&l!&8] &c{message}"
+  
+  # Reproducir sonido al recibir alerta
+  sound-enabled: true
+
+# ====================================
+# MODO VANISH
+# ====================================
+vanish:
+  # Mensaje de entrada (visible solo para staff)
+  join-message: "&8[&a+&8]"
+  
+  # Mensaje de salida (visible solo para staff)
+  quit-message: "&8[&c-&8]"
+  
+  # Dar prioridad de conexión en modo vanish
+  priority-join: true
+
+# ====================================
+# SISTEMA DE ADMINISTRACIÓN
+# ====================================
+administration:
+  # Comandos adicionales para managers
+  
+  # Anuncios al staff
+  announcements:
+    enabled: true
+    format: "&8[&6&lANUNCIO&8] &f{message}"
+    permission: "astrostaff.announce"
+  
+  # Sistema de advertencias
+  warnings:
+    enabled: true
+    max_warnings: 3
+    auto_demote: false  # Degradar automáticamente al alcanzar max_warnings
+    permission: "astrostaff.warn"
+  
+  # Historial de acciones
+  action_log:
+    enabled: true
+    log_commands: true
+    log_chat: true
+    log_server_switches: true
+    retention_days: 30  # Días que se guardan los logs
+  
+  # Sistema de evaluaciones
+  evaluations:
+    enabled: true
+    require_reason: true
+    permission: "astrostaff.evaluate"
+  
+  # Control de ausencias
+  absences:
+    enabled: true
+    require_approval: true
+    max_days: 30
+    permission: "astrostaff.absence"
+
+# ====================================
+# ESTADÍSTICAS AVANZADAS
+# ====================================
+statistics:
+  # Tracking detallado
+  track_commands_used: true
+  track_players_helped: true
+  track_tickets_resolved: true
+  track_reports_handled: true
+  
+  # Gráficos y visualización
+  generate_graphs: true
+  graph_timeframe: "weekly"  # daily, weekly, monthly
+  
+  # Comparación de períodos
+  compare_periods: true
+  show_improvement: true
+
+# ====================================
+# INTEGRACIONES ADICIONALES
+# ====================================
+integrations:
+  # Webhook para logs externos
+  webhook:
+    enabled: false
+    url: ""
+    events: ["staff_connect", "staff_disconnect", "staff_alert"]
+  
+  # API para consultas externas
+  api:
+    enabled: false
+    port: 8080
+    auth_key: "CHANGE_THIS_KEY"
+
+# ====================================
+# NOTAS ADICIONALES
+# ====================================
+# - Todos los colores usan el formato &
+# - Los mensajes soportan códigos de color Minecraft  
+# - Los IDs de Discord deben ser strings (entre comillas)
+# - El bot necesita permisos de: Leer/Enviar mensajes, Embeds, Mencionar everyone
+# - Asegúrate de habilitar los intents en el Discord Developer Portal:
+#   * SERVER MEMBERS INTENT
+#   * MESSAGE CONTENT INTENT
+#
+# Para obtener IDs de Discord:
+# 1. Activa el modo desarrollador en Discord (Configuración > Avanzado)
+# 2. Click derecho en el canal/servidor/rol > Copiar ID
+#
+# Menciones en Minecraft:
+# - Para mencionar un rol: @admin @moderator @helper
+# - Para mencionar un usuario: @usuario
+# - Para mencionar everyone: @everyone
+#
+# ¿Necesitas ayuda? Contacta a rtxjean en Discord

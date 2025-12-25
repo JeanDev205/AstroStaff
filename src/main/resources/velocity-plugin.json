@@ -1,0 +1,9 @@
+{
+     "id": "astrostaff",
+     "name": "AstroStaff",
+     "version": "1.0.0",
+     "description": "Sistema premium de gestión de staff para AstroMiners Network",
+     "authors": ["rtxjean"],
+     "main": "net.astrominers.astrostaff.AstroStaff",
+     "dependencies": []
+   }
